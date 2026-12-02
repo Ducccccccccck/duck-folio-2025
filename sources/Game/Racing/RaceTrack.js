@@ -97,8 +97,8 @@ export class RaceTrack
                 },
                 normal: { x: definition.nx, z: definition.nz },
                 halfWidth,
-                minY: 0,
-                maxY: height,
+                minY: height * 0.5,
+                maxY: height * 0.5,
             })
 
             this.gates.set(gate.id, gate)
