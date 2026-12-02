@@ -5,7 +5,7 @@ import { RaceTrack } from './RaceTrack.js'
 import { RaceHUD } from './RaceHUD.js'
 
 const TOTAL_LAPS = 3
-const CHECKPOINT_ORDER = ['east', 'north', 'west', 'finish']
+const CHECKPOINT_ORDER = ['east', 'south', 'west', 'finish']
 
 export class Racing
 {

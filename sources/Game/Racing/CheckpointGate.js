@@ -17,7 +17,7 @@ export class CheckpointGate
         if(normalLength < 1e-8)
             throw new RangeError('Checkpoint gate normal cannot be zero')
 
-        if(halfWidth <= 0 || minY >= maxY)
+        if(halfWidth <= 0 || minY > maxY)
             throw new RangeError('Checkpoint gate dimensions are invalid')
 
         this.id = id
