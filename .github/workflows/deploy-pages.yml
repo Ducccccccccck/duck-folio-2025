@@ -1,4 +1,4 @@
-name: Deploy Nightshift preview to GitHub Pages
+name: Deploy Nightshift browser preview
 
 on:
   push:
