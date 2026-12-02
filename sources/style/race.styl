@@ -1,0 +1,70 @@
+.race-hud
+    position absolute
+    top 18px
+    right 64px
+    z-index 8
+    width 232px
+    padding 13px 15px 12px
+    color #f5f7fb
+    background linear-gradient(145deg, rgba(15, 23, 33, 0.94), rgba(22, 27, 38, 0.88))
+    border 1px solid rgba(115, 202, 224, 0.38)
+    border-left 3px solid #35d7f2
+    box-shadow 0 12px 32px rgba(0, 0, 0, 0.24)
+    backdrop-filter blur(12px)
+    pointer-events none
+    user-select none
+    font-family "Nunito", sans-serif
+    text-shadow 0 1px 5px rgba(0, 0, 0, 0.4)
+
+    @media only screen and (max-width 640px)
+        top auto
+        right 12px
+        bottom 14px
+        width 190px
+        padding 10px 12px
+
+    &__title
+        margin-bottom 5px
+        color #79e7f7
+        font-size 10px
+        font-weight 900
+        letter-spacing 0.22em
+
+    &__lap
+        color rgba(245, 247, 251, 0.78)
+        font-size 11px
+        font-weight 900
+        letter-spacing 0.12em
+
+    &__timer
+        margin-top 1px
+        font-size 27px
+        line-height 1.15
+        font-weight 900
+        font-variant-numeric tabular-nums
+        letter-spacing 0.035em
+
+        @media only screen and (max-width 640px)
+            font-size 22px
+
+    &__best
+        margin-top 5px
+        color rgba(245, 247, 251, 0.62)
+        font-size 10px
+        font-weight 700
+        letter-spacing 0.08em
+        font-variant-numeric tabular-nums
+
+    &__message
+        margin-top 9px
+        padding-top 8px
+        border-top 1px solid rgba(255, 255, 255, 0.12)
+        color #ffc66d
+        font-size 10px
+        font-weight 900
+        letter-spacing 0.11em
+        text-transform uppercase
+
+        @media only screen and (max-width 640px)
+            margin-top 6px
+            padding-top 6px
