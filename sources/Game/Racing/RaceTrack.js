@@ -9,9 +9,12 @@ const GATE_WIDTH = 9
 
 export class RaceTrack
 {
-    constructor({ scene, center, groundY })
+    constructor({ scene, center, groundY, physicsWorld, RAPIER, floorCollisionGroup })
     {
         this.scene = scene
+        this.physicsWorld = physicsWorld
+        this.RAPIER = RAPIER
+        this.floorCollisionGroup = floorCollisionGroup
         this.center = { x: center.x, z: center.z }
         this.groundY = groundY
         this.radius = TRACK_RADIUS
@@ -20,6 +23,7 @@ export class RaceTrack
         this.gates = new Map()
 
         this.createRoad()
+        this.createPhysicsRoad()
         this.createCheckpoints()
         this.scene.add(this.group)
     }
@@ -71,6 +75,46 @@ export class RaceTrack
         outerEdge.rotation.x = -Math.PI * 0.5
         outerEdge.position.y = 0.07
         this.group.add(outerEdge)
+    }
+
+    createPhysicsRoad()
+    {
+        // Use the same annular dimensions as the rendered road. The collision
+        // mesh is static and contains only the drivable ring, not its center.
+        const geometry = new THREE.RingGeometry(
+            TRACK_INNER_RADIUS,
+            TRACK_OUTER_RADIUS,
+            TRACK_SEGMENTS,
+            1,
+        )
+        geometry.rotateX(-Math.PI * 0.5)
+
+        const sourcePositions = geometry.attributes.position.array
+        const vertices = new Float32Array(sourcePositions.length)
+
+        for(let i = 0; i < sourcePositions.length; i += 3)
+        {
+            vertices[i] = sourcePositions[i] + this.center.x
+            vertices[i + 1] = sourcePositions[i + 1] + this.groundY
+            vertices[i + 2] = sourcePositions[i + 2] + this.center.z
+        }
+
+        const indices = new Uint32Array(geometry.index.array)
+        const bodyDescription = this.RAPIER.RigidBodyDesc.fixed()
+        const body = this.physicsWorld.createRigidBody(bodyDescription)
+
+        let colliderDescription = this.RAPIER.ColliderDesc
+            .trimesh(vertices, indices)
+            .setFriction(0.85)
+            .setRestitution(0)
+
+        if(typeof this.floorCollisionGroup === 'number')
+            colliderDescription = colliderDescription.setCollisionGroups(this.floorCollisionGroup)
+
+        this.physicsWorld.createCollider(colliderDescription, body)
+        geometry.dispose()
+
+        this.physicsBody = body
     }
 
     createCheckpoints()
@@ -176,6 +220,13 @@ export class RaceTrack
         })
 
         this.group.removeFromParent()
+
+        if(this.physicsBody)
+        {
+            this.physicsWorld.removeRigidBody(this.physicsBody)
+            this.physicsBody = null
+        }
+
         this.gates.clear()
     }
 }

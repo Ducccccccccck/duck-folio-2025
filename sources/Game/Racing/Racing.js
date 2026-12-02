@@ -82,6 +82,9 @@ export class Racing
             scene: this.game.scene,
             center: vehicle.position,
             groundY,
+            physicsWorld: this.game.physics.world,
+            RAPIER: this.game.RAPIER,
+            floorCollisionGroup: this.game.physics.categories.floor,
         })
 
         return true
