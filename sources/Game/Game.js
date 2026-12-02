@@ -8,6 +8,7 @@ import { ResourcesLoader } from './ResourcesLoader.js'
 import { Ticker } from './Ticker.js'
 import { Time } from './Time.js'
 import { Player } from './Player.js'
+import { Racing } from './Racing/Racing.js'
 import { View } from './View.js'
 import { Viewport } from './Viewport.js'
 import { World } from './World/World.js'
@@ -197,6 +198,7 @@ export class Game
         this.title = new Title()
         // this.monitoring = new Monitoring()
         this.world.step(1)
+        this.racing = new Racing()
         this.overlay = new Overlay()
 
         // Pre-render if quality high
