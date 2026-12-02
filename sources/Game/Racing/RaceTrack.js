@@ -81,7 +81,7 @@ export class RaceTrack
 
         const definitions = [
             { id: 'east', x: radius, z: 0, nx: 0, nz: 1, color: 0x35d7ff },
-            { id: 'south', x: 0, z: radius, nx: -1, nz: 0, color: 0x35d7ff },
+            { id: 'north', x: 0, z: radius, nx: -1, nz: 0, color: 0x35d7ff },
             { id: 'west', x: -radius, z: 0, nx: 0, nz: -1, color: 0x35d7ff },
             { id: 'finish', x: 0, z: -radius, nx: 1, nz: 0, color: 0xffc15a },
         ]
