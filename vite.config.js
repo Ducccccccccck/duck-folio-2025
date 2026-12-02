@@ -8,7 +8,7 @@ export default {
     root: 'sources/', // Sources files (typically where index.html is)
     envDir: '../',  // Directory where the env file is located
     publicDir: '../static/', // Path from "root" to static assets (files that are served as they are)
-    base: './', // Public path (what's after the domain)
+    base: process.env.GITHUB_ACTIONS === 'true' ? '/duck-folio-2025/' : './', // GitHub Pages project path; keep local paths relative
     server:
     {
         // https: true,
